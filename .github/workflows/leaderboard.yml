@@ -1,0 +1,13 @@
+name: Leaderboard-Eval 
+on: 
+  release:
+    types: [published]
+jobs: 
+  startEval:
+    runs-on: registry.gitlab.fachschaften.org/rub/tobi/aifm-cprl-testing-image:1.0.0
+    steps: 
+      - run: cd /home
+      - run: git clone https://github.com/AIFM-CPRL-Lab-2025-26/Testing harness
+      - run: cd /home/harness
+      - run: chmod +x ./eval-start.sh
+      - run: ./eval-start.sh
